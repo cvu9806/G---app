@@ -24,6 +24,7 @@ final class LevelEngineTests: XCTestCase {
             XCTAssertNotNil(content.client(forLevel: level.id), "Level \(level.id) has no client")
             XCTAssertEqual(level.shelves.count, level.shelfCount, "Level \(level.id) shelf count")
             if let k = level.keepsakeId { XCTAssertNotNil(content.keepsake(k), "Missing keepsake \(k)") }
+            XCTAssertNotEqual(level.basket.last, .keepsake, "Level \(level.id): keepsake must not be the last basket entry")
             // Every item type comes in exactly one full stack.
             var counts: [Item: Int] = [:]
             for stack in level.shelves { for i in stack { counts[i, default: 0] += 1 } }

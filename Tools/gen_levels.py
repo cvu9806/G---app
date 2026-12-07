@@ -117,7 +117,7 @@ def main(out):
             if score < 0.05: break
         _, lv, opt, dead = best
         if kpos is not None:
-            lv["basket"].insert(min(kpos, len(lv["basket"])), "keepsake")
+            lv["basket"].insert(min(kpos, len(lv["basket"]) - 1), "keepsake")  # never last: the win needs an empty basket
         lv.update({"id": lid, "clientId": client, "par": opt + max(2, opt // 4), "solution": lv["_solution"]})
         if kpos is not None: lv["keepsakeId"] = KEEPSAKES[lid]
         levels.append({k: lv[k] for k in ["id","clientId","columns","shelfCount","capacity","shelves","basket","rules","par","keepsakeId","solution"] if k in lv})
