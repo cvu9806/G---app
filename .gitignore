@@ -4,6 +4,6 @@ DerivedData/
 *.xcuserstate
 xcuserdata/
 *.xcuserdatad/
-screenshots/
-xcodebuild.log
+/screenshots/
+/xcodebuild.log
 __pycache__/
