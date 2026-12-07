@@ -228,8 +228,8 @@ struct GameView: View {
         let wrong = !stack.isEmpty && (!uniform || !rowOK)
         let lifted = engine.hand?.source == .shelf(i)
         let ring: Color = lifted ? Theme.terracotta : full ? Theme.teal : wrong ? Theme.wrongRing : Theme.paper
-        let itemHeight: CGFloat = engine.capacity > 3 ? 18 : 22
-        let height = CGFloat(engine.capacity) * (itemHeight + 3) + 18
+        let itemHeight: CGFloat = engine.capacity > 3 ? 16 : 20
+        let height = CGFloat(engine.capacity) * (itemHeight + 3) + 16
 
         return Button { session.tapShelf(i) } label: {
             VStack(spacing: 3) {

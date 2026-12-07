@@ -29,7 +29,9 @@ jobs:
               if "iOS" not in runtime:
                   continue
               for d in devs:
-                  if d["name"].startswith("iPhone") and "Pro" not in d["name"] and "Plus" not in d["name"]:
+                  name = d["name"]
+                  # Prefer a standard 6.1" iPhone (e.g. iPhone 16), the most common screen size.
+                  if name.startswith("iPhone") and name.split()[-1].isdigit():
                       best = d["udid"]
           print(best or "")
           ')
