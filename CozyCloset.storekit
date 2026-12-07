@@ -1,0 +1,61 @@
+{
+  "identifier" : "C0Z1C105",
+  "nonRenewingSubscriptions" : [ ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "CC000001",
+      "localizations" : [ { "description" : "No pop-up ads, ever. Bonus ads stay optional.", "displayName" : "Remove Ads", "locale" : "en_US" } ],
+      "productID" : "com.cozycloset.removeads",
+      "referenceName" : "Remove Ads",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "CC000002",
+      "localizations" : [ { "description" : "2,000 coins and 3 extra-shelf tokens.", "displayName" : "Starter Closet Kit", "locale" : "en_US" } ],
+      "productID" : "com.cozycloset.starterkit",
+      "referenceName" : "Starter Closet Kit",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "CC000003",
+      "localizations" : [ { "description" : "1,000 coins.", "displayName" : "1,000 Coins", "locale" : "en_US" } ],
+      "productID" : "com.cozycloset.coins1000",
+      "referenceName" : "Coins 1000",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "CC000004",
+      "localizations" : [ { "description" : "3,000 coins.", "displayName" : "3,000 Coins", "locale" : "en_US" } ],
+      "productID" : "com.cozycloset.coins3000",
+      "referenceName" : "Coins 3000",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "CC000005",
+      "localizations" : [ { "description" : "8,000 coins.", "displayName" : "8,000 Coins", "locale" : "en_US" } ],
+      "productID" : "com.cozycloset.coins8000",
+      "referenceName" : "Coins 8000",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "000000000",
+    "_developerTeamID" : "XXXXXXXXXX",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [ ]
+  },
+  "subscriptionGroups" : [ ],
+  "version" : { "major" : 3, "minor" : 0 }
+}

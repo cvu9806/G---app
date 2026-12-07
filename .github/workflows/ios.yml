@@ -1,0 +1,101 @@
+name: iOS build, tests and screenshots
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          best = None
+          for runtime, devs in data.items():
+              if "iOS" not in runtime:
+                  continue
+              for d in devs:
+                  if d["name"].startswith("iPhone") and "Pro" not in d["name"] and "Plus" not in d["name"]:
+                      best = d["udid"]
+          print(best or "")
+          ')
+          echo "Using simulator $UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build and run unit tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project CozyCloset.xcodeproj \
+            -scheme CozyCloset \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO | tee xcodebuild.log | grep -E "error:|warning: unre|Test Case|Executed|\*\* (TEST|BUILD)" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" xcodebuild.log
+
+      - name: Take screenshots in the simulator
+        if: success()
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name "CozyCloset.app" | head -1)
+          mkdir -p screenshots
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$UDID" "$APP"
+          for screen in home play win style clients closet shop; do
+            xcrun simctl terminate "$UDID" com.cozycloset.mvp || true
+            if [ "$screen" = "home" ]; then
+              xcrun simctl launch "$UDID" com.cozycloset.mvp
+            else
+              xcrun simctl launch "$UDID" com.cozycloset.mvp -screen "$screen"
+            fi
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "screenshots/$screen.png"
+          done
+
+      - name: Commit screenshots to the branch (only when the commit message has [screenshots])
+        if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[screenshots]')
+        run: |
+          mkdir -p docs/screenshots
+          cp screenshots/*.png docs/screenshots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git commit -m "Update simulator screenshots" || exit 0
+          git push
+
+      - name: Report compile errors as annotations
+        if: failure()
+        run: |
+          grep -E "error:|failed|XCTAssert" xcodebuild.log | sort -u | head -40 | while IFS= read -r line; do
+            echo "::error::${line//%/%25}"
+          done
+
+      - name: Upload screenshots
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log
