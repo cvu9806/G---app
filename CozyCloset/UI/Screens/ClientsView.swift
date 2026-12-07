@@ -5,9 +5,9 @@ struct ClientsView: View {
     @EnvironmentObject private var router: Router
     @State private var open: String?
 
-    private var clients: [Client] { Content.shared.clients }
+    private var clients: [Client] { GameContent.shared.clients }
     private var helped: Int { clients.filter { store.isComplete(client: $0) }.count }
-    private var totalStars: Int { Content.shared.levels.reduce(0) { $0 + store.stars(for: $1.id) } }
+    private var totalStars: Int { GameContent.shared.levels.reduce(0) { $0 + store.stars(for: $1.id) } }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -15,7 +15,7 @@ struct ClientsView: View {
                 HStack {
                     Text("Clients").font(.display(32))
                     Spacer()
-                    Label("\(totalStars) / \(Content.shared.levels.count * 3)", systemImage: "star.fill")
+                    Label("\(totalStars) / \(GameContent.shared.levels.count * 3)", systemImage: "star.fill")
                         .font(.ui(14, .heavy))
                         .foregroundStyle(Theme.gold)
                         .padding(.horizontal, 12)
@@ -36,7 +36,7 @@ struct ClientsView: View {
             .padding(.vertical, 12)
         }
         .onAppear {
-            if open == nil { open = Content.shared.client(forLevel: store.currentLevelId)?.id }
+            if open == nil { open = GameContent.shared.client(forLevel: store.currentLevelId)?.id }
         }
     }
 

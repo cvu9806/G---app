@@ -81,7 +81,7 @@ struct GameContainerView: View {
         ZStack {
             switch stage {
             case .play:
-                if let level = Content.shared.level(levelId), let client = Content.shared.client(forLevel: levelId) {
+                if let level = GameContent.shared.level(levelId), let client = GameContent.shared.client(forLevel: levelId) {
                     GameView(level: level, client: client, mode: mode, store: store,
                              onSolved: { result in withAnimation { stage = .win(result) } },
                              onExit: close)
@@ -93,13 +93,13 @@ struct GameContainerView: View {
                 WinView(result: result,
                         onNext: { next(after: result.levelId) },
                         onStyle: {
-                            if let c = Content.shared.client(forLevel: result.levelId) { withAnimation { stage = .style(c) } }
+                            if let c = GameContent.shared.client(forLevel: result.levelId) { withAnimation { stage = .style(c) } }
                         },
                         onHome: close)
                     .transition(.move(edge: .bottom))
             case .style(let client):
                 StyleView(client: client) {
-                    if client.lastLevelId < Content.shared.lastLevelId {
+                    if client.lastLevelId < GameContent.shared.lastLevelId {
                         next(after: client.lastLevelId)
                     } else {
                         close()
@@ -113,7 +113,7 @@ struct GameContainerView: View {
 
     private func next(after id: Int) {
         let showAd = store.takeInterstitialSlot(afterLevel: id)
-        guard Content.shared.level(id + 1) != nil else { close(); return }
+        guard GameContent.shared.level(id + 1) != nil else { close(); return }
         levelId = id + 1
         playToken = UUID()
         withAnimation { stage = .play }

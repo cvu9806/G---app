@@ -94,8 +94,8 @@ final class GameStore: ObservableObject {
     func hasKeepsake(_ id: String?) -> Bool { id.map { data.keepsakes.contains($0) } ?? false }
 
     /// The next level to play in Story mode.
-    var currentLevelId: Int { min(data.highestUnlocked, Content.shared.lastLevelId) }
-    var allCleared: Bool { stars(for: Content.shared.lastLevelId) > 0 }
+    var currentLevelId: Int { min(data.highestUnlocked, GameContent.shared.lastLevelId) }
+    var allCleared: Bool { stars(for: GameContent.shared.lastLevelId) > 0 }
 
     func isUnlocked(client: Client) -> Bool { isUnlocked(client.firstLevelId) }
     func isComplete(client: Client) -> Bool { client.levelIds.allSatisfy { stars(for: $0) > 0 } }
@@ -111,7 +111,7 @@ final class GameStore: ObservableObject {
         if keepsakeFound, let k = level.keepsakeId { d.keepsakes.insert(k) }
         d.completionsSinceInterstitial += 1
         data = d
-        let client = Content.shared.client(forLevel: level.id)
+        let client = GameContent.shared.client(forLevel: level.id)
         return LevelResult(levelId: level.id, stars: earned, coins: coins, mode: mode,
                            keepsakeId: keepsakeFound ? level.keepsakeId : nil,
                            isClientFinale: client?.lastLevelId == level.id,
@@ -224,7 +224,7 @@ final class GameStore: ObservableObject {
     func debugReset() { data = SaveData() }
     func debugUnlockAll() {
         var d = data
-        d.highestUnlocked = Content.shared.lastLevelId
+        d.highestUnlocked = GameContent.shared.lastLevelId
         d.coins += 2000
         data = d
     }

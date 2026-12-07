@@ -11,10 +11,10 @@ struct WinView: View {
     @State private var doubled = false
     @State private var appeared = false
 
-    private var level: Level? { Content.shared.level(result.levelId) }
-    private var client: Client? { Content.shared.client(forLevel: result.levelId) }
-    private var keepsake: Keepsake? { result.keepsakeId.flatMap { Content.shared.keepsake($0) } }
-    private var isLastLevel: Bool { result.levelId >= Content.shared.lastLevelId }
+    private var level: Level? { GameContent.shared.level(result.levelId) }
+    private var client: Client? { GameContent.shared.client(forLevel: result.levelId) }
+    private var keepsake: Keepsake? { result.keepsakeId.flatMap { GameContent.shared.keepsake($0) } }
+    private var isLastLevel: Bool { result.levelId >= GameContent.shared.lastLevelId }
 
     var body: some View {
         ZStack {

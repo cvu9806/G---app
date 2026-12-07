@@ -2,7 +2,7 @@ import XCTest
 @testable import CozyCloset
 
 final class LevelEngineTests: XCTestCase {
-    private let content = Content.shared
+    private let content = GameContent.shared
 
     private func item(_ code: String) -> Item { Item(code: code)! }
 

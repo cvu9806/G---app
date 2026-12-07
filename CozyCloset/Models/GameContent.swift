@@ -2,15 +2,15 @@ import Foundation
 
 /// All game content, loaded once from the JSON files in the app bundle.
 /// Add levels or clients by editing those files; no code change needed.
-final class Content {
-    static let shared = Content()
+final class GameContent {
+    static let shared = GameContent()
 
     let levels: [Level]
     let clients: [Client]
 
     init(bundle: Bundle = .main) {
-        levels = Content.load(LevelPack.self, "levels", bundle: bundle)?.levels.sorted { $0.id < $1.id } ?? []
-        clients = Content.load(ClientPack.self, "clients", bundle: bundle)?.clients ?? []
+        levels = GameContent.load(LevelPack.self, "levels", bundle: bundle)?.levels.sorted { $0.id < $1.id } ?? []
+        clients = GameContent.load(ClientPack.self, "clients", bundle: bundle)?.clients ?? []
     }
 
     private static func load<T: Decodable>(_ type: T.Type, _ name: String, bundle: Bundle) -> T? {

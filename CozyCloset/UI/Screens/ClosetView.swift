@@ -145,7 +145,7 @@ struct ClosetView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Keepsake shelf").font(.ui(16, .heavy))
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
-                ForEach(Content.shared.allKeepsakes) { k in
+                ForEach(GameContent.shared.allKeepsakes) { k in
                     let have = store.data.keepsakes.contains(k.id)
                     VStack(spacing: 4) {
                         Image(systemName: have ? k.symbol : "questionmark")

@@ -24,7 +24,7 @@ final class Router: ObservableObject {
     @Published var launch: GameLaunch?
 
     func play(_ levelId: Int, mode: PlayMode) {
-        guard Content.shared.level(levelId) != nil else { return }
+        guard GameContent.shared.level(levelId) != nil else { return }
         launch = GameLaunch(levelId: levelId, mode: mode)
     }
 
@@ -42,7 +42,7 @@ final class Router: ObservableObject {
             launch = GameLaunch(levelId: 8, mode: .story, stage: .win(LevelResult(
                 levelId: 8, stars: 3, coins: 60, mode: .story, keepsakeId: "clip", isClientFinale: false, isFirstClear: true)))
         case "style":
-            if let ava = Content.shared.client("ava") { launch = GameLaunch(levelId: 9, mode: .story, stage: .style(ava)) }
+            if let ava = GameContent.shared.client("ava") { launch = GameLaunch(levelId: 9, mode: .story, stage: .style(ava)) }
         default: break
         }
     }

@@ -42,7 +42,7 @@ final class GameSession: ObservableObject {
             say(level.id <= 2 ? "Tap the folding board to fold it." : "")
         case .keepsake(let id):
             Haptics.success()
-            if let id, let k = Content.shared.keepsake(id) {
+            if let id, let k = GameContent.shared.keepsake(id) {
                 store.addKeepsake(id)
                 foundKeepsake = k
             }

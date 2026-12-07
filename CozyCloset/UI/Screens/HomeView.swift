@@ -4,9 +4,9 @@ struct HomeView: View {
     @EnvironmentObject private var store: GameStore
     @EnvironmentObject private var router: Router
 
-    private var nextLevel: Level? { Content.shared.level(store.currentLevelId) }
-    private var nextClient: Client? { nextLevel.flatMap { Content.shared.client(forLevel: $0.id) } }
-    private var keepsakesTotal: Int { Content.shared.allKeepsakes.count }
+    private var nextLevel: Level? { GameContent.shared.level(store.currentLevelId) }
+    private var nextClient: Client? { nextLevel.flatMap { GameContent.shared.client(forLevel: $0.id) } }
+    private var keepsakesTotal: Int { GameContent.shared.allKeepsakes.count }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -108,7 +108,7 @@ struct HomeView: View {
 
     /// Zen replays a random level the player has already reached.
     private var zenLevelId: Int {
-        let reached = Content.shared.levels.map(\.id).filter { store.isUnlocked($0) }
+        let reached = GameContent.shared.levels.map(\.id).filter { store.isUnlocked($0) }
         return reached.randomElement() ?? 1
     }
 
