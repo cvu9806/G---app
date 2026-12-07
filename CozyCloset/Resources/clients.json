@@ -1,0 +1,147 @@
+{
+ "clients": [
+  {
+   "id": "lee", "name": "Mrs. Lee", "initial": "M", "room": "Linen cupboard",
+   "avatarBg": "#DCE7F3", "avatarInk": "#33527A", "skin": "#E8C4A8", "hair": "#B9B4AE",
+   "intro": "Forty years of towels, and not one matching set.",
+   "rule": "Towels in matching sets",
+   "outro": "Matching sets! My daughter won't believe it.",
+   "levelIds": [1, 2, 3],
+   "keepsakes": [
+    { "id": "napkin", "name": "Wedding napkin", "symbol": "heart.square", "quote": "My mother stitched this in 1984. I thought it was lost." }
+   ],
+   "style": {
+    "title": "Sunday tea", "prompt": "My book club is coming over. Cozy, but proper.",
+    "categories": [
+     { "name": "Top", "options": [
+      { "id": "lee-cardigan", "name": "Sage cardigan", "color": "#9DBF9E", "shape": "sweater", "points": 2 },
+      { "id": "lee-tee", "name": "Butter tee", "color": "#F0D27A", "shape": "tee", "points": 1 },
+      { "id": "lee-blouse", "name": "Silk blouse", "color": "#F4EEE6", "shape": "blouse", "points": 2, "rare": true } ] },
+     { "name": "Bottom", "options": [
+      { "id": "lee-skirt", "name": "Denim skirt", "color": "#6F8FB8", "shape": "skirt", "points": 2 },
+      { "id": "lee-jeans", "name": "Blue jeans", "color": "#6F8FB8", "shape": "jeans", "points": 1 },
+      { "id": "lee-pleat", "name": "Pleated skirt", "color": "#A98BB0", "shape": "skirt", "points": 2, "rare": true } ] },
+     { "name": "Extra", "options": [
+      { "id": "lee-pearls", "name": "Pearl set", "color": "#FFFFFF", "shape": "pearls", "points": 2, "rare": true },
+      { "id": "lee-scarf", "name": "Silk scarf", "color": "#E9A7A0", "shape": "scarf", "points": 2 },
+      { "id": "lee-tote", "name": "Canvas tote", "color": "#C9A57E", "shape": "tote", "points": 1 } ] }
+    ]
+   }
+  },
+  {
+   "id": "jordan", "name": "Jordan", "initial": "J", "room": "Dorm wardrobe",
+   "avatarBg": "#DDEBDD", "avatarInk": "#35603A", "skin": "#B9825F", "hair": "#2E2A28",
+   "intro": "Move-in day is tomorrow. Mom is coming.",
+   "rule": "Everything fits one small wardrobe",
+   "outro": "Mom actually said 'wow'. That never happens.",
+   "levelIds": [4, 5, 6],
+   "keepsakes": [
+    { "id": "jersey", "name": "Team jersey", "symbol": "tshirt", "quote": "Number 9, state finals. I was not leaving this behind." }
+   ],
+   "style": {
+    "title": "Move-in day", "prompt": "Comfy enough to carry boxes, cute enough for photos.",
+    "categories": [
+     { "name": "Top", "options": [
+      { "id": "jo-hoodie", "name": "Denim hoodie", "color": "#6F8FB8", "shape": "sweater", "points": 2 },
+      { "id": "jo-tee", "name": "Blush tee", "color": "#E9A7A0", "shape": "tee", "points": 2 },
+      { "id": "jo-blouse", "name": "Linen shirt", "color": "#F4EEE6", "shape": "blouse", "points": 1, "rare": true } ] },
+     { "name": "Bottom", "options": [
+      { "id": "jo-jeans", "name": "Sage joggers", "color": "#9DBF9E", "shape": "jeans", "points": 2 },
+      { "id": "jo-skirt", "name": "Mini skirt", "color": "#2E3440", "shape": "skirt", "points": 1 },
+      { "id": "jo-shorts", "name": "Lilac shorts", "color": "#A98BB0", "shape": "shorts", "points": 2, "rare": true } ] },
+     { "name": "Extra", "options": [
+      { "id": "jo-cap", "name": "Ball cap", "color": "#B8592F", "shape": "hat", "points": 2 },
+      { "id": "jo-tote", "name": "Canvas tote", "color": "#C9A57E", "shape": "tote", "points": 2 },
+      { "id": "jo-pearls", "name": "Pearl set", "color": "#FFFFFF", "shape": "pearls", "points": 0, "rare": true } ] }
+    ]
+   }
+  },
+  {
+   "id": "ava", "name": "Ava", "initial": "A", "room": "Studio closet",
+   "avatarBg": "#F5D9D5", "avatarInk": "#8B3E36", "skin": "#F1CDB3", "hair": "#6B4432",
+   "intro": "New job Monday. I can't find a single clean top!",
+   "rule": "Work tops within reach",
+   "outro": "My lucky clip AND an outfit ready? Best Monday ever.",
+   "levelIds": [7, 8, 9],
+   "keepsakes": [
+    { "id": "clip", "name": "Ava's lucky hair clip", "symbol": "sparkles", "quote": "I wore it to every interview. I thought it was gone for good!" }
+   ],
+   "style": {
+    "title": "First day at work", "prompt": "Design studio, 9 AM. I want to look polished, but I'm biking there.",
+    "categories": [
+     { "name": "Top", "options": [
+      { "id": "ava-blush", "name": "Blush tee", "color": "#E9A7A0", "shape": "tee", "points": 1 },
+      { "id": "ava-butter", "name": "Butter tee", "color": "#F0D27A", "shape": "tee", "points": 1 },
+      { "id": "ava-blouse", "name": "Silk blouse", "color": "#F4EEE6", "shape": "blouse", "points": 2, "rare": true } ] },
+     { "name": "Bottom", "options": [
+      { "id": "ava-jeans", "name": "Denim jeans", "color": "#6F8FB8", "shape": "jeans", "points": 2 },
+      { "id": "ava-chinos", "name": "Sage chinos", "color": "#9DBF9E", "shape": "jeans", "points": 2 },
+      { "id": "ava-skirt", "name": "Pleated skirt", "color": "#A98BB0", "shape": "skirt", "points": 1, "rare": true } ] },
+     { "name": "Extra", "options": [
+      { "id": "ava-clip", "name": "Lucky clip", "color": "#B8592F", "shape": "clip", "points": 2 },
+      { "id": "ava-tote", "name": "Canvas tote", "color": "#C9A57E", "shape": "tote", "points": 1 },
+      { "id": "ava-pearls", "name": "Pearl set", "color": "#FFFFFF", "shape": "pearls", "points": 1, "rare": true } ] }
+    ]
+   }
+  },
+  {
+   "id": "rose", "name": "Grandma Rose", "initial": "R", "room": "Cedar chest",
+   "avatarBg": "#ECE6DD", "avatarInk": "#6B4F6E", "skin": "#EBC9AE", "hair": "#E4E1DC",
+   "intro": "Every knit in this chest has a story. Let's find them.",
+   "rule": "Knits up top, scarves below",
+   "outro": "Now the grandkids can find every story I told them.",
+   "levelIds": [10, 11, 12],
+   "keepsakes": [
+    { "id": "letters", "name": "Bundle of love letters", "symbol": "envelope", "quote": "Harold wrote one every week he was away. Fifty-two of them." },
+    { "id": "thimble", "name": "Silver thimble", "symbol": "circle.hexagongrid", "quote": "I knitted every sweater in here with this on my finger." },
+    { "id": "photo", "name": "Wedding photo", "symbol": "photo", "quote": "June, 1968. It rained, and we didn't care one bit." }
+   ],
+   "style": {
+    "title": "Garden party", "prompt": "Warm, a little bold. I'm 82, not invisible.",
+    "categories": [
+     { "name": "Top", "options": [
+      { "id": "ro-knit", "name": "Clay sweater", "color": "#D98C6A", "shape": "sweater", "points": 2 },
+      { "id": "ro-tee", "name": "Plain tee", "color": "#F4EEE6", "shape": "tee", "points": 0 },
+      { "id": "ro-blouse", "name": "Lilac blouse", "color": "#A98BB0", "shape": "blouse", "points": 2, "rare": true } ] },
+     { "name": "Bottom", "options": [
+      { "id": "ro-skirt", "name": "Long skirt", "color": "#4E7A50", "shape": "skirt", "points": 2 },
+      { "id": "ro-jeans", "name": "Straight jeans", "color": "#6F8FB8", "shape": "jeans", "points": 1 },
+      { "id": "ro-shorts", "name": "Linen shorts", "color": "#EDE3D6", "shape": "shorts", "points": 0, "rare": true } ] },
+     { "name": "Extra", "options": [
+      { "id": "ro-hat", "name": "Sun hat", "color": "#F0D27A", "shape": "hat", "points": 2, "rare": true },
+      { "id": "ro-scarf", "name": "Butter scarf", "color": "#F0D27A", "shape": "scarf", "points": 2 },
+      { "id": "ro-pearls", "name": "Pearl set", "color": "#FFFFFF", "shape": "pearls", "points": 1 } ] }
+    ]
+   }
+  },
+  {
+   "id": "parkers", "name": "The Parkers", "initial": "P", "room": "Kids' room",
+   "avatarBg": "#FBE9C6", "avatarInk": "#7A5A12", "skin": "#D7A47E", "hair": "#4A3226",
+   "intro": "Two kids, one closet, zero peace. Help!",
+   "rule": "Kids' clothes on the low shelves",
+   "outro": "They dressed themselves this morning. Both of them!",
+   "levelIds": [13, 14, 15],
+   "keepsakes": [
+    { "id": "drawing", "name": "Crayon drawing", "symbol": "scribble.variable", "quote": "Mia's first family portrait. The dog is bigger than the house." },
+    { "id": "sock", "name": "First baby sock", "symbol": "heart", "quote": "Leo wore this home from the hospital. It fits my thumb now." }
+   ],
+   "style": {
+    "title": "School photo day", "prompt": "Mia wants sparkle. The photographer wants no stains.",
+    "categories": [
+     { "name": "Top", "options": [
+      { "id": "pa-tee", "name": "Butter tee", "color": "#F0D27A", "shape": "tee", "points": 2 },
+      { "id": "pa-knit", "name": "Blush sweater", "color": "#E9A7A0", "shape": "sweater", "points": 2 },
+      { "id": "pa-blouse", "name": "Party blouse", "color": "#F4EEE6", "shape": "blouse", "points": 1, "rare": true } ] },
+     { "name": "Bottom", "options": [
+      { "id": "pa-skirt", "name": "Tutu skirt", "color": "#E9A7A0", "shape": "skirt", "points": 2, "rare": true },
+      { "id": "pa-jeans", "name": "Denim jeans", "color": "#6F8FB8", "shape": "jeans", "points": 2 },
+      { "id": "pa-shorts", "name": "Play shorts", "color": "#9DBF9E", "shape": "shorts", "points": 1 } ] },
+     { "name": "Extra", "options": [
+      { "id": "pa-clip", "name": "Star clip", "color": "#F0D27A", "shape": "clip", "points": 2 },
+      { "id": "pa-hat", "name": "Bucket hat", "color": "#9DBF9E", "shape": "hat", "points": 1 },
+      { "id": "pa-tote", "name": "Mini backpack", "color": "#B8592F", "shape": "tote", "points": 2 } ] }
+    ]
+   }
+  }
+ ]
+}
